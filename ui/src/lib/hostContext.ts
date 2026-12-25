@@ -35,7 +35,7 @@ export function getFleetPrinters(): FleetPrinter[] {
   return out;
 }
 
-export const MODULE_VERSION = '0.2.0';
+export const MODULE_VERSION = '0.2.1';
 
 /**
  * Resolves this module's installed namespace from `host.pageHref('tasks')`.

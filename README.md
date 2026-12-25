@@ -4,11 +4,11 @@ Plan print jobs, track printer maintenance, and reuse checklists in Prusa Connec
 
 **[Download the latest release](https://github.com/TomateMozzarella/tasks-connect/releases/latest)** · [Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
 
-## Demo
+## Screenshots
 
-Open a nozzle-change checklist and switch between the visual editor and Markdown. The card preview shows how the task will look on the dashboard.
+Tasks Connect running in Prusa Connect Local with sample tasks. The switch next to the editor shows or hides the dashboard card preview.
 
-![Tasks switching from the visual editor to Markdown in Prusa Connect Local](docs/screenshots/editor-demo.gif)
+![Tasks Connect visual editor with lists, projects, a PETG checklist, and the card preview switch turned on](docs/screenshots/editor-visual.jpg)
 
 ## Features
 
@@ -18,18 +18,14 @@ Open a nozzle-change checklist and switch between the visual editor and Markdown
 - **Repeatable jobs.** Duplicate a task, reuse a checklist template, or import tasks from Markdown.
 - **Backup and restore.** Export a JSON backup of your local data and restore it from the Tasks page.
 
-## Screenshots
-
-These captures are from an earlier development build running in Prusa Connect Local.
-
-![Visual editor with a nozzle-change checklist and dashboard card preview](docs/screenshots/editor-visual.jpg)
-
 <details>
-<summary>Markdown editor and dashboard card</summary>
+<summary>Markdown, dashboard card, and settings</summary>
 
-![Markdown editor with a live preview and dashboard card preview](docs/screenshots/editor-markdown.jpg)
+![Markdown editor with a live preview and tabs for switching previews](docs/screenshots/editor-markdown.jpg)
 
 ![Tasks card on the Prusa Connect Local dashboard](docs/screenshots/dashboard-card.jpg)
+
+![Tasks settings with the micro-animations switch and JSON backup controls](docs/screenshots/settings.jpg)
 
 </details>
 
@@ -43,8 +39,8 @@ The manifest requires Prusa Connect Local 0.1.0-beta.3 or later, below 1.0.0. Do
 Use the configuration file for your running server.
 
 ```sh
-prusa-connect module add github.com/local/tasks-connect@0.2.0 \
-  -config /path/to/config.yaml -from ./tasks-connect-0.2.0.tar.gz -approve
+prusa-connect module add github.com/local/tasks-connect@0.2.1 \
+  -config /path/to/config.yaml -from ./tasks-connect-0.2.1.tar.gz -approve
 ```
 
 Restart Prusa Connect Local after installing.
@@ -57,9 +53,9 @@ Restart Prusa Connect Local after installing.
 Adjust the container name and configuration path for your setup.
 
 ```sh
-docker cp ./tasks-connect-0.2.0.tar.gz prusa_connect:/tmp/tasks-connect-0.2.0.tar.gz
-docker exec prusa_connect /prusa_connect module add github.com/local/tasks-connect@0.2.0 \
-  -config /config/config.yaml -from /tmp/tasks-connect-0.2.0.tar.gz -approve
+docker cp ./tasks-connect-0.2.1.tar.gz prusa_connect:/tmp/tasks-connect-0.2.1.tar.gz
+docker exec prusa_connect /prusa_connect module add github.com/local/tasks-connect@0.2.1 \
+  -config /config/config.yaml -from /tmp/tasks-connect-0.2.1.tar.gz -approve
 docker restart prusa_connect
 ```
 

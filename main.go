@@ -33,7 +33,7 @@ var openAPIDoc []byte
 
 const (
 	moduleName    = "tasks"
-	moduleVersion = extension.Version("0.2.0")
+	moduleVersion = extension.Version("0.2.1")
 )
 
 func main() {

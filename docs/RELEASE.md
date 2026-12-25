@@ -2,7 +2,7 @@
 
 ## GitHub-Release
 
-Unter `## <Version>` in [CHANGELOG.md](../CHANGELOG.md) die Versionshinweise eintragen und die Version in `module.yaml` prüfen. Der [GitHub-Release-Workflow](../.github/workflows/github-release.yml) startet beim Push eines passenden Tags wie `v0.2.0`. Er testet und baut Tasks, erstellt ein Installationsarchiv mit allen unterstützten Plattformen und übernimmt den Changelog-Abschnitt in die Release-Notizen. Archiv und SHA-256-Prüfsumme erscheinen unter [GitHub Releases](https://github.com/TomateMozzarella/tasks-connect/releases).
+Unter `## <Version>` in [CHANGELOG.md](../CHANGELOG.md) die Versionshinweise eintragen und die Version in `module.yaml` prüfen. Der [GitHub-Release-Workflow](../.github/workflows/github-release.yml) startet beim Push eines passenden Tags wie `v0.2.1`. Er testet und baut Tasks, erstellt ein Installationsarchiv mit allen unterstützten Plattformen und übernimmt den Changelog-Abschnitt in die Release-Notizen. Archiv und SHA-256-Prüfsumme erscheinen unter [GitHub Releases](https://github.com/TomateMozzarella/tasks-connect/releases).
 
 ## Marketplace-Workflow
 
@@ -42,9 +42,9 @@ Den privaten Schlüssel sicher sichern. Er gehört weder ins Repository noch in 
 | Workflow-Datei | `release.yml` |
 | Environment | `release` |
 
-## Version 0.2.0 einreichen
+## Version 0.2.1 einreichen
 
-- Den geprüften Commit mit `v0.2.0` taggen und den Tag auf GitHub bereitstellen. Die Version muss mit `module.yaml` übereinstimmen.
+- Den geprüften Commit mit `v0.2.1` taggen und den Tag auf GitHub bereitstellen. Die Version muss mit `module.yaml` übereinstimmen.
 - Den Workflow auf diesem Tag zuerst mit deaktiviertem **Submit** testen.
 - Erst nach erfolgreichem Probelauf denselben Tag auswählen, die Änderungen aus dem [Changelog](../CHANGELOG.md) eintragen und **Submit** aktivieren. Gegebenenfalls die Umgebung freigeben.
 - Der Builder übermittelt Paket und Quellcode zur Prüfung an Prusa. Den Status in der Autorenkonsole prüfen.

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Prusa Connect Local Tasks Extension API",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "description": "Lokale Aufgaben-, Listen-, Checklisten-Vorlagen- und Markdown-Export-API für Prusa Connect Local."
   },
   "paths": {

@@ -74,7 +74,11 @@ jobs:
             GOOS="$os" GOARCH="$arch" CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$bundle/$binary" .
           done
           archive="tasks-connect-${GITHUB_REF_NAME#v}.tar.gz"
-          tar -czf "release/$archive" -C "$bundle" .
+          archive_path="$PWD/release/$archive"
+          (
+            cd "$bundle"
+            find . -type f -printf '%P\0' | sort -z | tar -czf "$archive_path" --null -T -
+          )
           cd release
           sha256sum "$archive" > SHA256SUMS.txt
       - uses: actions/upload-artifact@v4

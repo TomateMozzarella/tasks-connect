@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Fix manual installation from the GitHub archive. Prusa Connect Local rejected the root directory entry in the 0.2.0 archive.
+- Refresh the README screenshots using the current editor, dashboard card, and settings in a running Prusa Connect Local instance.
+
 ## 0.2.0
 
 First public GitHub release. Requires Prusa Connect Local 0.1.0-beta.3 or later, below 1.0.0.
