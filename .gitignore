@@ -1,0 +1,27 @@
+dist/
+bundle/
+ui/node_modules/
+ui/.svelte-kit/
+*.tar.gz
+*.exe
+*.mp4
+Tasks.md
+tasks
+
+# Local configuration and signing material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+id_rsa*
+id_ed25519*
+.ssh/
+.npmrc
+.core/
+ui/dist/
+*.log
+.DS_Store
+Thumbs.db

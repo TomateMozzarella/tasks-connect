@@ -1,0 +1,222 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Prusa Connect Local Tasks Extension API",
+    "version": "0.2.0",
+    "description": "Lokale Aufgaben-, Listen-, Checklisten-Vorlagen- und Markdown-Export-API für Prusa Connect Local."
+  },
+  "paths": {
+    "/snapshot": {
+      "get": {
+        "operationId": "getState",
+        "summary": "Zustand laden",
+        "description": "Lädt alle zugänglichen Aufgaben, Listen, Checklisten-Vorlagen, Einstellungen und den Benutzerkontext.",
+        "responses": {
+          "200": { "description": "Vollständiger lokaler Zustand" }
+        }
+      }
+    },
+    "/tasks": {
+      "get": {
+        "operationId": "listTasks",
+        "summary": "Aufgaben auflisten",
+        "description": "Listet alle für den aktuellen Benutzer sichtbaren Aufgaben auf.",
+        "responses": {
+          "200": { "description": "Liste der Aufgaben" }
+        }
+      },
+      "post": {
+        "operationId": "createTask",
+        "summary": "Aufgabe erstellen",
+        "description": "Erstellt eine neue Aufgabe inklusive optionaler Unteraufgaben, Fälligkeit und Drucker-Verknüpfung.",
+        "responses": {
+          "201": { "description": "Erstellte Aufgabe" }
+        }
+      }
+    },
+    "/tasks/reorder": {
+      "post": {
+        "operationId": "reorderTasks",
+        "summary": "Aufgabenreihenfolge speichern",
+        "description": "Speichert eine benutzerdefinierte Reihenfolge der Aufgaben per Drag-and-Drop.",
+        "responses": {
+          "204": { "description": "Gespeichert" }
+        }
+      }
+    },
+    "/tasks/{id}": {
+      "get": {
+        "operationId": "getTask",
+        "summary": "Aufgabe abrufen",
+        "description": "Liest eine einzelne Aufgabe anhand ihrer ID.",
+        "responses": {
+          "200": { "description": "Aufgabe" },
+          "404": { "description": "Nicht gefunden" }
+        }
+      },
+      "patch": {
+        "operationId": "updateTask",
+        "summary": "Aufgabe aktualisieren",
+        "description": "Aktualisiert Felder einer Aufgabe teilweise (Titel, Beschreibung, Status, Fälligkeit, Pin, Priorität).",
+        "responses": {
+          "200": { "description": "Aktualisierte Aufgabe" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteTask",
+        "summary": "Aufgabe löschen",
+        "description": "Entfernt eine Aufgabe dauerhaft aus dem lokalen Speicher.",
+        "responses": {
+          "204": { "description": "Gelöscht" }
+        }
+      }
+    },
+    "/tasks/{id}/subtasks": {
+      "post": {
+        "operationId": "addSubtask",
+        "summary": "Unteraufgabe hinzufügen",
+        "description": "Fügt einer bestehenden Aufgabe eine neue Unteraufgabe hinzu.",
+        "responses": {
+          "201": { "description": "Aktualisierte Aufgabe" }
+        }
+      }
+    },
+    "/tasks/{id}/subtasks/{subtaskId}": {
+      "patch": {
+        "operationId": "updateSubtask",
+        "summary": "Unteraufgabe aktualisieren",
+        "description": "Aktualisiert den Titel oder Erledigt-Status einer Unteraufgabe.",
+        "responses": {
+          "200": { "description": "Aktualisierte Aufgabe" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteSubtask",
+        "summary": "Unteraufgabe löschen",
+        "description": "Entfernt eine Unteraufgabe aus einer Aufgabe.",
+        "responses": {
+          "204": { "description": "Entfernt" }
+        }
+      }
+    },
+    "/lists": {
+      "get": {
+        "operationId": "getLists",
+        "summary": "Listen abrufen",
+        "description": "Listet alle für den Benutzer zugänglichen Listen auf.",
+        "responses": {
+          "200": { "description": "Listen" }
+        }
+      },
+      "post": {
+        "operationId": "createList",
+        "summary": "Liste erstellen",
+        "description": "Erstellt eine neue geteilte oder private Aufgabenliste.",
+        "responses": {
+          "201": { "description": "Erstellte Liste" }
+        }
+      }
+    },
+    "/lists/{id}": {
+      "patch": {
+        "operationId": "updateList",
+        "summary": "Liste aktualisieren",
+        "description": "Aktualisiert Name, Farbe oder Sichtbarkeit einer Aufgabenliste.",
+        "responses": {
+          "200": { "description": "Aktualisierte Liste" }
+        }
+      },
+      "delete": {
+        "operationId": "deleteList",
+        "summary": "Liste löschen",
+        "description": "Löscht eine benutzerdefinierte Aufgabenliste.",
+        "responses": {
+          "204": { "description": "Gelöscht" }
+        }
+      }
+    },
+    "/lists/{id}/export": {
+      "get": {
+        "operationId": "exportListMarkdown",
+        "summary": "Liste als Markdown exportieren",
+        "description": "Exportiert alle Aufgaben einer Liste inklusive Markierungen, Links und Unteraufgaben als Markdown-Datei.",
+        "responses": {
+          "200": {
+            "description": "Markdown-Datei",
+            "content": {
+              "text/markdown": {}
+            }
+          }
+        }
+      }
+    },
+    "/templates": {
+      "get": {
+        "operationId": "getTemplates",
+        "summary": "Vorlagen abrufen",
+        "description": "Listet alle eingebauten und eigenen Checklisten-Vorlagen auf.",
+        "responses": {
+          "200": { "description": "Vorlagen" }
+        }
+      },
+      "post": {
+        "operationId": "createTemplate",
+        "summary": "Vorlage erstellen",
+        "description": "Speichert eine neue wiederverwendbare Checklisten-Vorlage.",
+        "responses": {
+          "201": { "description": "Erstellte Vorlage" }
+        }
+      }
+    },
+    "/templates/{id}": {
+      "delete": {
+        "operationId": "deleteTemplate",
+        "summary": "Vorlage löschen",
+        "description": "Löscht eine benutzerdefinierte Checklisten-Vorlage.",
+        "responses": {
+          "204": { "description": "Gelöscht" }
+        }
+      }
+    },
+    "/tags": {
+      "post": {
+        "operationId": "createTag",
+        "summary": "Eigene Pille erstellen",
+        "description": "Erstellt eine benutzerdefinierte farbige Pille (Tag) für Aufgaben.",
+        "responses": {
+          "201": { "description": "Erstellte Pille" }
+        }
+      }
+    },
+    "/tags/{id}": {
+      "delete": {
+        "operationId": "deleteTag",
+        "summary": "Eigene Pille löschen",
+        "description": "Entfernt eine benutzerdefinierte Pille.",
+        "responses": {
+          "204": { "description": "Gelöscht" }
+        }
+      }
+    },
+    "/settings": {
+      "patch": {
+        "operationId": "updateSettings",
+        "summary": "Einstellungen aktualisieren",
+        "description": "Aktualisiert lokale Einstellungen wie Zeitzone und Standardliste.",
+        "responses": {
+          "200": { "description": "Aktualisierte Einstellungen" }
+        }
+      }
+    },
+    "/backup/restore": {
+      "post": {
+        "operationId": "restoreBackup",
+        "summary": "Backup wiederherstellen",
+        "description": "Stellt Aufgaben, Listen, Pillen, Vorlagen und Einstellungen aus einem JSON-Backup wieder her.",
+        "responses": {
+          "200": { "description": "Wiederhergestellter Zustand" }
+        }
+      }
+    }
+  }
+}

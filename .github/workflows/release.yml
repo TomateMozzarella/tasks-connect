@@ -1,0 +1,48 @@
+name: Publish to Prusa Connect Marketplace
+on:
+  workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit this release tag to Prusa for review
+        type: boolean
+        default: false
+      changelog:
+        description: Release notes for the Marketplace
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Require a matching release tag for submission
+        if: inputs.submit
+        run: |
+          version=$(awk '/^version:/ {print $2}' module.yaml)
+          if [[ "$GITHUB_REF" != "refs/tags/v$version" ]]; then
+            echo "::error::Select tag v$version to submit this version."
+            exit 1
+          fi
+
+  publish:
+    needs: validate
+    uses: prusa3d/prusa-connect-marketplace-publish/.github/workflows/publish.yml@56dae34cf597f36239b0fefea87d07de0c91d236 # v1.0.2
+    with:
+      path: .
+      bundle-output: dist
+      dry-run: ${{ !inputs.submit }}
+      changelog: ${{ inputs.changelog }}
+      check-version: ${{ inputs.submit }}
+      bundle-command: npm ci --prefix ui && npm run build --prefix ui
+    secrets:
+      PRUSA_CONNECT_EXTENSION_SIGNING_KEY: ${{ secrets.PRUSA_CONNECT_EXTENSION_SIGNING_KEY }}
