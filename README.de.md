@@ -4,15 +4,15 @@ Minimalistische, vollständig lokale Aufgabenliste als eigenständige Erweiterun
 
 [Aktuelle Version herunterladen](https://github.com/TomateMozzarella/tasks-connect/releases/latest) · [English](README.md) · [Änderungen](CHANGELOG.md)
 
-![Visueller Editor mit PETG-Checkliste und eingeschalteter Karten-Vorschau](docs/screenshots/editor-visual.jpg)
+![Demo mit visueller Bearbeitung, Markdown und Karten-Vorschau in Prusa Connect Local](docs/screenshots/editor-demo.gif)
 
 - **Kompakte Dashboard-Karte** (`contributes.cards: tasks`): Direkt auf dem Dashboard hinzufügbar, konfigurierbar (über den Dashboard-`Edit`-Modus) und direkt in der Karte bearbeitbar.
 - **Eigene Bearbeitungsseite** (`contributes.pages: tasks`): Listen, Filter nach Drucker/Projekt/Status, wiederverwendbare Checklisten-Vorlagen, Dual-Mode-Editor (**Visuell** ↔ **Markdown**), Live- & Dashboard-Karten-Vorschau sowie Markdown-Export.
 - **Lokale Persistenz**: Tasks verwendet die lokale `stateapi`. Ist sie nicht verfügbar, speichert Tasks die Daten in `tasks-records.json` im zugewiesenen Datenverzeichnis. Ohne Verzeichnisfreigabe wird ein temporärer Pfad verwendet.
 
-Die Aufnahmen zeigen Tasks Connect mit Beispieldaten in einer laufenden Prusa-Connect-Local-Instanz.
+Die Aufnahmen zeigen Tasks Connect mit Beispieldaten im Dark Mode und mit englischer Oberfläche.
 
-[Markdown und Live-Vorschau](docs/screenshots/editor-markdown.jpg) · [Dashboard-Karte](docs/screenshots/dashboard-card.jpg) · [Einstellungen und Backup](docs/screenshots/settings.jpg)
+[Visueller Editor](docs/screenshots/editor-visual.jpg) · [Markdown und Live-Vorschau](docs/screenshots/editor-markdown.jpg) · [Dashboard-Karte](docs/screenshots/dashboard-card.jpg) · [Einstellungen und Backup](docs/screenshots/settings.jpg)
 
 ---
 
