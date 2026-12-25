@@ -1,5 +1,11 @@
 # Tasks im Prusa Marketplace veröffentlichen
 
+## GitHub-Release
+
+Unter `## <Version>` in [CHANGELOG.md](../CHANGELOG.md) die Versionshinweise eintragen und die Version in `module.yaml` prüfen. Der [GitHub-Release-Workflow](../.github/workflows/github-release.yml) startet beim Push eines passenden Tags wie `v0.2.0`. Er testet und baut Tasks, erstellt ein Installationsarchiv mit allen unterstützten Plattformen und übernimmt den Changelog-Abschnitt in die Release-Notizen. Archiv und SHA-256-Prüfsumme erscheinen unter [GitHub Releases](https://github.com/TomateMozzarella/tasks-connect/releases).
+
+## Marketplace-Workflow
+
 Der [Workflow](../.github/workflows/release.yml) startet ausschließlich manuell. Ein Push oder Tag löst keine Veröffentlichung aus. Der Workflow erstellt auch keinen separaten GitHub Release.
 
 ## Probelauf ohne Schlüssel

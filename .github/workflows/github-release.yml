@@ -1,0 +1,103 @@
+name: GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate version and prepare release notes
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          manifest_version=$(awk '/^version:/ {print $2}' module.yaml)
+          if [[ "$version" != "$manifest_version" ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match manifest version $manifest_version."
+            exit 1
+          fi
+          mkdir -p release
+          awk -v heading="## $version" '
+            $0 == heading { section = 1; next }
+            section && /^## / { exit }
+            section { print }
+          ' CHANGELOG.md > release/notes.md
+          if ! grep -q '[^[:space:]]' release/notes.md; then
+            echo "::error::Add release notes for $version to CHANGELOG.md."
+            exit 1
+          fi
+      - name: Test backend
+        run: go test ./...
+      - name: Test and build UI
+        working-directory: ui
+        run: |
+          npm ci
+          npm test
+          npm run check
+          npm run build
+      - name: Package installation archive
+        run: |
+          set -euo pipefail
+          bundle=dist/release-bundle
+          mkdir -p "$bundle"
+          cp module.yaml openapi.json LICENSE PRUSA-CONNECT-LICENSE "$bundle/"
+          cp -R dist/ui "$bundle/ui"
+          test -s "$bundle/ui/index.js"
+          mapfile -t platforms < <(awk '
+            /^platforms:/ { section = 1; next }
+            section && /^[^[:space:]]/ { exit }
+            section && /^  - / { print $2 }
+          ' module.yaml)
+          [[ ${#platforms[@]} -gt 0 ]]
+          for platform in "${platforms[@]}"; do
+            [[ "$platform" =~ ^[a-z0-9]+_[a-z0-9]+$ ]]
+            os=${platform%_*}
+            arch=${platform#*_}
+            binary="tasks_$platform"
+            if [[ "$os" == windows ]]; then
+              binary="$binary.exe"
+            fi
+            GOOS="$os" GOARCH="$arch" CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o "$bundle/$binary" .
+          done
+          archive="tasks-connect-${GITHUB_REF_NAME#v}.tar.gz"
+          tar -czf "release/$archive" -C "$bundle" .
+          cd release
+          sha256sum "$archive" > SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tasks-connect-release
+          path: release/
+          if-no-files-found: error
+
+  publish:
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tasks-connect-release
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          version=${GITHUB_REF_NAME#v}
+          gh release create "$GITHUB_REF_NAME" "tasks-connect-$version.tar.gz" SHA256SUMS.txt \
+            --verify-tag --title "Tasks Connect $version" --notes-file notes.md

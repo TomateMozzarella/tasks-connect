@@ -1,25 +1,71 @@
 # Tasks Connect
 
-Plan print jobs, track maintenance and reuse checklists inside Prusa Connect Local. Add a task from the dashboard, assign a printer and tick off each step without leaving the dashboard.
+Plan print jobs, track printer maintenance, and reuse checklists in Prusa Connect Local. Add tasks from the dashboard and check off subtasks while you work.
 
-[Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
+**[Download the latest release](https://github.com/TomateMozzarella/tasks-connect/releases/latest)** · [Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
 
-![Tasks dashboard card with quick entry and due dates](docs/screenshots/dashboard-card.jpg)
+## Demo
+
+Open a nozzle-change checklist and switch between the visual editor and Markdown. The card preview shows how the task will look on the dashboard.
+
+![Tasks switching from the visual editor to Markdown in Prusa Connect Local](docs/screenshots/editor-demo.gif)
 
 ## Features
 
-- **Dashboard card.** Filter by printer or list, group by project and show only tasks due today or overdue. Pin important work and complete subtasks directly on the card.
-- **Task editor.** Switch between visual editing and Markdown. Add links, tables, highlighted text and checklists, then preview how the task will look on the dashboard.
-- **Repeatable jobs.** Duplicate a task, reuse a checklist template or import tasks from Markdown.
-- **Local storage.** Export a JSON backup before moving installations. Restoring a backup replaces the current data.
+- **Dashboard card.** Add tasks, pin important work, and complete subtasks directly on the card. Filter by printer, list, or due date and group by project.
+- **Lists and filters.** Organize tasks into shared or private lists. Find work by printer, project, or completion status.
+- **Task editor.** Switch between visual editing and Markdown. Add links, tables, highlighted text, and checklists. Preview the Markdown and the dashboard card as you edit.
+- **Repeatable jobs.** Duplicate a task, reuse a checklist template, or import tasks from Markdown.
+- **Backup and restore.** Export a JSON backup of your local data and restore it from the Tasks page.
 
-| Visual editor and card preview | Markdown and live preview |
-| --- | --- |
-| ![Visual editor](docs/screenshots/editor-visual.jpg) | ![Markdown editor](docs/screenshots/editor-markdown.jpg) |
+## Screenshots
+
+These captures are from an earlier development build running in Prusa Connect Local.
+
+![Visual editor with a nozzle-change checklist and dashboard card preview](docs/screenshots/editor-visual.jpg)
+
+<details>
+<summary>Markdown editor and dashboard card</summary>
+
+![Markdown editor with a live preview and dashboard card preview](docs/screenshots/editor-markdown.jpg)
+
+![Tasks card on the Prusa Connect Local dashboard](docs/screenshots/dashboard-card.jpg)
+
+</details>
 
 ## Installation
 
-The manifest targets Prusa Connect Local 0.1.0-beta.3 and later releases below 1.0.0. After Marketplace approval, open **Settings → Extensions**, search for **Tasks** and install it. In dashboard edit mode, add the **Tasks** card. Open **Tasks** in the sidebar to manage lists and templates.
+The manifest requires Prusa Connect Local 0.1.0-beta.3 or later, below 1.0.0. Download the `tasks-connect-<version>.tar.gz` installation archive and its checksum from [GitHub Releases](https://github.com/TomateMozzarella/tasks-connect/releases/latest).
+
+<details>
+<summary>Native installation</summary>
+
+Use the configuration file for your running server.
+
+```sh
+prusa-connect module add github.com/local/tasks-connect@0.2.0 \
+  -config /path/to/config.yaml -from ./tasks-connect-0.2.0.tar.gz -approve
+```
+
+Restart Prusa Connect Local after installing.
+
+</details>
+
+<details>
+<summary>Docker installation</summary>
+
+Adjust the container name and configuration path for your setup.
+
+```sh
+docker cp ./tasks-connect-0.2.0.tar.gz prusa_connect:/tmp/tasks-connect-0.2.0.tar.gz
+docker exec prusa_connect /prusa_connect module add github.com/local/tasks-connect@0.2.0 \
+  -config /config/config.yaml -from /tmp/tasks-connect-0.2.0.tar.gz -approve
+docker restart prusa_connect
+```
+
+</details>
+
+Open **Tasks** in the sidebar to manage lists and templates. Add the **Tasks** card in dashboard edit mode.
 
 If you installed an earlier local build, save a JSON backup first. A different module identity can have a separate data directory. Verify your tasks after switching installations.
 
@@ -28,6 +74,19 @@ If you installed an earlier local build, save a JSON backup first. A different m
 Tasks uses the host state API and falls back to a local file named `tasks-records.json` in the granted data directory. Without a directory grant the fallback path is temporary. Keep the Connect data directory persistent across container upgrades.
 
 Shared lists are visible to other users of the instance. Private lists depend on the user identity supplied by the host. When no identity is supplied, requests share the same `local` identity.
+
+<details>
+<summary>Update and uninstall</summary>
+
+Before updating, export a JSON backup. Repeat the installation with the new version and matching archive. Keep the module path and server configuration from your existing installation so Tasks can reuse its data.
+
+To uninstall, open **Settings → Extensions → Tasks → Remove**.
+
+</details>
+
+## Release notes
+
+Each GitHub release includes an installation archive, a SHA-256 checksum, and the notes from [CHANGELOG.md](CHANGELOG.md).
 
 ## Build from source
 
