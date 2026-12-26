@@ -4,6 +4,14 @@ Minimalistische, vollständig lokale Aufgabenliste als eigenständige Erweiterun
 
 [Aktuelle Version herunterladen](https://github.com/TomateMozzarella/tasks-connect/releases/latest) · [English](README.md) · [Änderungen](CHANGELOG.md)
 
+## Dashboard
+
+Auf diesem Dashboard stehen Druckvorbereitung und Wartung nebeneinander. Jede Tasks-Karte hat ihren eigenen Listenfilter.
+
+![Vollständiges Prusa-Connect-Local-Dashboard mit Tasks-Karten für Druckvorbereitung und Wartung](docs/screenshots/dashboard-card.jpg)
+
+## Demo
+
 ![Demo mit visueller Bearbeitung, Markdown und Karten-Vorschau in Prusa Connect Local](docs/screenshots/editor-demo.gif)
 
 - **Kompakte Dashboard-Karte** (`contributes.cards: tasks`): Direkt auf dem Dashboard hinzufügbar, konfigurierbar (über den Dashboard-`Edit`-Modus) und direkt in der Karte bearbeitbar.

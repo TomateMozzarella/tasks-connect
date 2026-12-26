@@ -44,6 +44,8 @@ Den privaten Schlüssel sicher sichern. Er gehört weder ins Repository noch in 
 
 ## Version 0.2.1 einreichen
 
+Die [Marketplace-Bilder und Beschreibung](marketplace/README.md) sind für die Erweiterungsseite vorbereitet. Das Titelbild steht in der Bilderliste an erster Stelle.
+
 - Den geprüften Commit mit `v0.2.1` taggen und den Tag auf GitHub bereitstellen. Die Version muss mit `module.yaml` übereinstimmen.
 - Den Workflow auf diesem Tag zuerst mit deaktiviertem **Submit** testen.
 - Erst nach erfolgreichem Probelauf denselben Tag auswählen, die Änderungen aus dem [Changelog](../CHANGELOG.md) eintragen und **Submit** aktivieren. Gegebenenfalls die Umgebung freigeben.

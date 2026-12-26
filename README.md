@@ -4,11 +4,17 @@ Plan print jobs, track printer maintenance, and reuse checklists in Prusa Connec
 
 **[Download the latest release](https://github.com/TomateMozzarella/tasks-connect/releases/latest)** · [Deutsch](README.de.md) · [Changelog](CHANGELOG.md)
 
+## Dashboard
+
+See print preparation and maintenance on the same Prusa Connect Local dashboard. Each Tasks card can have its own list, grouping, and sort order.
+
+![Full Print Workshop dashboard with Tasks cards for print preparation and maintenance](docs/screenshots/dashboard-card.jpg)
+
 ## Demo
 
-Turn on the card preview, switch to Markdown, and compare the live preview with the dashboard card.
+Open Tasks from the dashboard, switch on the card preview, and compare the visual editor with Markdown. The demo ends back on the dashboard.
 
-![Tasks Connect switches between its visual editor, live Markdown preview, and dashboard card preview](docs/screenshots/editor-demo.gif)
+![Full-page demo navigating from the dashboard to Tasks, through its editor previews, and back](docs/screenshots/editor-demo.gif)
 
 ## Features
 
@@ -25,11 +31,9 @@ Tasks Connect running in Prusa Connect Local with sample tasks.
 ![Tasks Connect visual editor with lists, projects, a PETG checklist, and the card preview switch turned on](docs/screenshots/editor-visual.jpg)
 
 <details>
-<summary>Markdown, dashboard card, and settings</summary>
+<summary>Markdown and settings</summary>
 
 ![Markdown editor with a live preview and tabs for switching previews](docs/screenshots/editor-markdown.jpg)
-
-![Tasks card on the Prusa Connect Local dashboard](docs/screenshots/dashboard-card.jpg)
 
 ![Tasks settings with the micro-animations switch and JSON backup controls](docs/screenshots/settings.jpg)
 
